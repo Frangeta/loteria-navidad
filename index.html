@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lotería de Navidad 2026</title>
+<meta name="description" content="Guarda tus décimos y papeletas de la Lotería de Navidad en tu móvil, repártelos en grupos y compruébalos. Sin usuarios: los datos se quedan en tu dispositivo.">
+<meta name="theme-color" content="#0c3a2c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lotería">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f5f1,#0a130f);--sf:light-dark(#fff,#12211a);--sf2:light-dark(#f6f8f5,#182a22);--ink:light-dark(#13201a,#eef4ef);--mute:light-dark(#5b6b63,#9db2a7);--line:light-dark(#e0e7e1,#243a30);--pine:#0c3a2c;--pine2:#14563e;--red:light-dark(#c0112a,#ff6476);--redbg:#c0112a;--gold:#d9a441;--goldink:light-dark(#8a6212,#f0c46a);--sh:0 1px 2px rgb(8 30 20/.06),0 10px 30px rgb(8 30 20/.08)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.1}.num{font-family:"Playfair Display",Georgia,serif;font-weight:900;letter-spacing:.04em;font-variant-numeric:lining-nums}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button,.btn{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--sf);padding:0 16px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;color:var(--ink);-webkit-tap-highlight-color:transparent}
+button:disabled{opacity:.45;cursor:default}
+.pri{background:var(--redbg);border-color:var(--redbg);color:#fff}
+.grn{background:var(--pine);border-color:var(--pine);color:#fff}
+.ghost{background:transparent;border-color:transparent}
+input,select,textarea{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--sf);padding:10px 12px}
+textarea{min-height:96px;resize:vertical}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label{display:block;font-size:13px;font-weight:700;color:var(--mute)}
+label>input,label>select,label>textarea{margin-top:6px;color:var(--ink);font-weight:500}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.hide{display:none!important}.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.note{font-size:14px;color:var(--mute);margin:6px 0}
+a{color:var(--red)}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh)}
+.seg{display:flex;background:var(--sf2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:transparent;min-height:40px;border-radius:9px;font-weight:700;color:var(--mute);padding:0 10px}
+.seg button[aria-pressed=true]{background:var(--sf);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<style>
+.hero{background:radial-gradient(circle at 12% 18%,rgb(255 255 255/.10) 0 1.5px,transparent 2.5px) 0 0/46px 46px,radial-gradient(circle at 60% 70%,rgb(255 255 255/.07) 0 1px,transparent 2px) 0 0/31px 31px,linear-gradient(160deg,#0f4a37,var(--pine) 55%,#082a20);color:#fff;padding:22px 0 78px;position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+.balls{position:absolute;right:-30px;top:-10px;width:clamp(170px,32vw,300px);z-index:0;pointer-events:none;filter:drop-shadow(0 12px 18px rgb(0 0 0/.35))}
+.brand{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--gold)}
+.brand i{width:8px;height:8px;border-radius:50%;background:var(--redbg);box-shadow:0 0 0 3px rgb(192 17 42/.3)}
+.hero h1{font:900 clamp(34px,7.4vw,56px)/1.02 "Playfair Display",Georgia,serif;margin-top:8px;max-width:calc(100% - 120px)}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{margin:10px 0 0;color:#cfe3d8;font-size:15px;max-width:calc(100% - 80px)}
+.cd{display:flex;gap:8px;margin-top:16px}
+.cd div{background:rgb(255 255 255/.08);border:1px solid rgb(255 255 255/.14);border-radius:14px;padding:8px 10px;text-align:center;min-width:68px;backdrop-filter:blur(4px)}
+.cd b{display:block;font:900 30px/1 "Playfair Display",serif;color:#fff}
+.cd span{font-size:12px;color:#cfe3d8;font-weight:600}
+</style>
+<svg class="balls" viewBox="0 0 240 240" aria-hidden="true"><defs><radialGradient id="gb" cx=".34" cy=".28" r=".8"><stop offset="0" stop-color="#fff7da"/><stop offset=".4" stop-color="#e3b04f"/><stop offset="1" stop-color="#7d5208"/></radialGradient><radialGradient id="rb" cx=".34" cy=".28" r=".8"><stop offset="0" stop-color="#ff9aa6"/><stop offset=".45" stop-color="#c0112a"/><stop offset="1" stop-color="#5e0612"/></radialGradient></defs><g font-family="Playfair Display,Georgia,serif" font-weight="900" text-anchor="middle"><circle cx="140" cy="86" r="60" fill="url(#gb)"/><text x="140" y="103" font-size="46" fill="#4f3100">22</text><circle cx="58" cy="168" r="34" fill="url(#rb)"/><text x="58" y="178" font-size="26" fill="#fff">12</text><circle cx="186" cy="182" r="40" fill="url(#gb)"/><text x="186" y="194" font-size="31" fill="#4f3100">26</text></g></svg>
+<div class="wrap">
+<div class="brand"><i></i>Sorteo Extraordinario de Navidad</div>
+<h1>Mi <em>Lotería</em> de Navidad</h1>
+<p id="cdtxt">Martes 22 de diciembre de 2026 · desde las 9:00</p>
+<div class="cd" id="cd"></div>
+</div>
+</header>
+
+<section class="wrap kp">
+<style>
+.kp{margin-top:-56px;position:relative;z-index:2}
+.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);overflow:hidden}
+@media(min-width:720px){.kpi{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi div{background:var(--sf);padding:14px 16px}
+.kpi span{font-size:12px;font-weight:700;color:var(--mute)}
+.kpi b{display:block;font-size:clamp(22px,4.6vw,28px);font-weight:800;line-height:1.15;margin-top:2px;letter-spacing:-.01em}
+.kpi small{font-size:13px;color:var(--mute)}
+.kpi .w b{color:var(--goldink)}
+.st{font-size:13px;color:var(--mute);margin:10px 2px 0;display:flex;gap:6px;align-items:center}
+.st i{width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none}
+.st.ok i{background:#1fa463}
+</style>
+<div class="card kpi">
+<div><span>Jugado en total</span><b id="kJ">0 €</b><small id="kJs">pongo yo 0 €</small></div>
+<div><span>Números</span><b id="kN">0</b><small id="kNs">0 décimos</small></div>
+<div class="w"><span>Premiado</span><b id="kP">—</b><small id="kPs">tras el sorteo</small></div>
+<div class="w"><span>Me toca, neto</span><b id="kM">—</b><small>descontado Hacienda</small></div>
+</div>
+<p class="st ok" id="stat"><i></i>Sin usuarios: tus números y fotos se guardan solo en este móvil.</p>
+</section>
+
+<nav class="wrap tabs-w" aria-label="Secciones">
+<style>
+.tabs-w{position:sticky;top:0;z-index:5;padding-top:10px;padding-bottom:10px;background:var(--bg)}
+.tabs{display:flex}
+.tabs a{flex:1;text-align:center;text-decoration:none;color:var(--mute);font-weight:700;font-size:14px;padding:10px 2px;border-radius:9px;min-height:42px}
+.tabs a[aria-current=page]{background:var(--sf);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
+</style>
+<div class="seg tabs">
+<a href="#numeros" data-v="numeros">Números</a>
+<a href="#grupos" data-v="grupos">Grupos</a>
+<a href="#resultados" data-v="resultados">Resultados</a>
+<a href="#compartir" data-v="compartir">Compartir</a>
+</div>
+</nav>
+
+<main class="wrap">
+
+<section id="v-numeros" class="view">
+<style>
+.tools{display:flex;gap:10px;align-items:center}
+.tools input{flex:1}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
+.chips button{flex:none;border-radius:999px;min-height:38px;font-size:14px;padding:0 14px;background:var(--sf)}
+.chips button[aria-pressed=true]{background:var(--pine);color:#fff;border-color:var(--pine)}
+.chips i,.jp i,.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--g);flex:none}
+.tks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;padding:12px 0 120px}
+.tk{position:relative;display:block;width:100%;text-align:left;padding:0;font-weight:500;background:var(--sf);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);overflow:hidden}
+.tk .h{display:flex;align-items:center;gap:12px;padding:14px 16px 12px;border-bottom:2px dashed var(--line);position:relative}
+.tk .h::before,.tk .h::after{content:"";position:absolute;bottom:-11px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.tk .h::before{left:-11px}.tk .h::after{right:-11px}
+.tk .num{font-size:40px;line-height:1;color:var(--red);flex:1;white-space:nowrap}
+.tk .tot{display:flex;flex-direction:column;align-items:flex-end;flex:none;white-space:nowrap}
+.tk .tot b{display:block;font-size:19px;font-weight:800}
+.tk .tot small{font-size:12px;color:var(--mute)}
+.tk .ph{width:46px;height:46px;border-radius:10px;object-fit:cover;border:1px solid var(--line);flex:none}
+.tk .js{display:flex;flex-wrap:wrap;gap:6px;padding:14px 16px}
+.jp{display:inline-flex;align-items:center;gap:6px;background:var(--sf2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600}
+.jp em{font-style:normal;color:var(--mute);font-weight:500}
+.rib{display:flex;justify-content:space-between;gap:10px;padding:10px 16px;font-size:14px;font-weight:700}
+.rib span:last-child{white-space:nowrap}
+.rib.y{background:linear-gradient(90deg,#e8bb5a,#d9a441);color:#3b2600}
+.rib.n{background:var(--sf2);color:var(--mute);font-weight:600}
+.empty{text-align:center;padding:30px 20px;margin:12px 0 120px}
+.empty svg{width:120px;margin:0 auto 10px;display:block}
+.empty h3{font-size:20px;margin-bottom:6px}
+.empty p{color:var(--mute);margin:0 auto 16px;max-width:42ch}
+.empty .bt{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+</style>
+<div class="tools">
+<input id="q" type="search" inputmode="numeric" placeholder="Buscar número" aria-label="Buscar número" autocomplete="off">
+<button id="bCopy" title="Copiar resumen">Copiar resumen</button>
+</div>
+<div class="chips" id="chips"></div>
+<div class="tks" id="list"></div>
+<div class="card empty hide" id="empty">
+<svg viewBox="0 0 140 90" aria-hidden="true"><rect x="8" y="14" width="124" height="62" rx="10" fill="var(--sf2)" stroke="var(--line)" stroke-width="2"/><line x1="8" y1="44" x2="132" y2="44" stroke="var(--line)" stroke-width="2" stroke-dasharray="5 5"/><text x="70" y="38" text-anchor="middle" font-family="Playfair Display,serif" font-weight="900" font-size="22" fill="var(--red)">00000</text><circle cx="118" cy="62" r="9" fill="var(--gold)"/></svg>
+<h3>Aún no hay números</h3>
+<p>Haz una foto a tus décimos y la app leerá el número, o escríbelos a mano. Un mismo número puede tener jugadas en varios grupos.</p>
+<div class="bt"><label class="btn pri" for="fFoto">Hacer o subir foto</label><button data-add="1">Escribir a mano</button></div>
+</div>
+</section>
+
+<section id="v-grupos" class="view hide">
+<style>
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:8px 0 12px}
+.sec-h button{flex:none;white-space:nowrap}
+.sec-h h2{font:900 clamp(26px,5vw,34px) "Playfair Display",Georgia,serif}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;padding-bottom:120px}
+.gc{overflow:hidden}
+.gc .top{height:6px;background:var(--g)}
+.gc .in{padding:16px}
+.gc .t{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.gc h3{font-size:20px;font-weight:800}
+.bdg{display:inline-flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.bdg span{font-size:12px;font-weight:700;background:var(--sf2);border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--mute)}
+.gk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 10px}
+.gk b{display:block;font-size:18px;font-weight:800}
+.gk span{font-size:12px;color:var(--mute);font-weight:600}
+.bar{height:8px;border-radius:99px;background:var(--sf2);overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:var(--g)}
+.gc .lb{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px}
+.gc .pz{margin-top:10px;font-weight:800;color:var(--goldink)}
+.mem{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.mem span{font-size:13px;background:var(--sf2);border-radius:8px;padding:2px 8px}
+.gc .bt{display:flex;gap:8px;margin-top:14px}
+.gc .bt button{flex:1}
+</style>
+<div class="sec-h"><div><h2>Grupos de juego</h2><p class="note">Separa lo tuyo de lo que compartes y decide cómo se reparte cada grupo.</p></div><button class="grn" id="bNewG">Nuevo grupo</button></div>
+<div class="card empty hide" id="gEmpty" style="margin-bottom:120px">
+<h3>Crea tus grupos</h3>
+<p>Por ejemplo «Míos» (todo tuyo) y «Familia» (repartido). Después, cada jugada de un número va a uno de ellos.</p>
+<div class="bt"><button class="grn" id="bQuick">Crear «Míos» y «Familia»</button><button data-ng="1">Crear otro</button></div>
+</div>
+<div class="gl" id="gList"></div>
+</section>
+
+<section id="v-resultados" class="view hide">
+<style>
+.rv{padding:18px;margin-bottom:14px;background:linear-gradient(160deg,#0f4a37,var(--pine));color:#fff;border:0}
+.rv h3{font:800 14px "Plus Jakarta Sans";color:var(--gold)}
+.gordo{display:flex;align-items:center;gap:14px;margin:12px 0 14px}
+.ball{display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff7da,#e3b04f 42%,#7d5208);color:#3b2600;font-family:"Playfair Display",serif;font-weight:900;box-shadow:0 6px 14px rgb(0 0 0/.3);flex:none}
+.gordo .ball{width:120px;height:120px;font-size:30px}
+.gordo small{display:block;color:#cfe3d8;font-size:13px}
+.gordo b{font-size:20px}
+.rl{display:flex;flex-wrap:wrap;gap:10px 14px}
+.rl div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:#cfe3d8;font-weight:600}
+.rl .ball{width:64px;height:64px;font-size:16px}
+.rv .meta{font-size:13px;color:#cfe3d8;margin-top:12px}
+.box{padding:18px;margin-bottom:14px}
+.box h3{font-size:18px;font-weight:800;margin-bottom:4px}
+.rg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+@media(min-width:640px){.rg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.rg input{font:900 22px "Playfair Display",Georgia,serif;letter-spacing:.06em;text-align:center}
+.rg .big{grid-column:1/-1}
+.rg .big input{font-size:34px;border:2px solid var(--gold)}
+.bts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.src{font-size:14px;margin:10px 0 0;padding-left:18px}
+.pi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}
+.pi .num{font-size:28px;color:var(--red)}
+.pi small{color:var(--mute);display:block;font-size:13px}
+.pi b{color:var(--goldink);font-size:18px;text-align:right;font-weight:800}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px;padding-top:12px}
+details summary{cursor:pointer;font-weight:800;font-size:18px;min-height:44px;display:flex;align-items:center}
+.warn{font-size:13px;color:var(--mute);margin-top:12px}
+</style>
+<div class="card rv" id="rView"></div>
+<div class="card box"><h3>Tus premios</h3><div id="mine"></div></div>
+<div class="card box">
+<h3>Traer los resultados</h3>
+<div class="bts" style="margin-top:6px"><button class="pri" id="bTraer">Traer resultados de Loterías</button></div>
+<p class="note" id="traerInfo">Lee los últimos resultados oficiales guardados en la web de la app y comprueba tus números en este móvil.</p>
+<p class="note" style="margin-top:14px;font-weight:700">O pega el texto</p>
+<p class="note">Copia el texto de la retransmisión o de una web de resultados y pégalo aquí: la app busca el Gordo, el 2º, el 3º, los cuartos y los quintos. Revisa siempre los números antes de guardar.</p>
+<label style="margin-top:8px">Texto con los premios<textarea id="rPaste" placeholder="El Gordo ha sido el 00000, el segundo premio…"></textarea></label>
+<div class="bts"><button class="grn" id="bOrdenar" disabled>Colocar los números</button><button id="bShareR">Enviar resultados a la familia</button></div>
+<p class="note">Si los apunta una sola persona y manda el enlace, a los demás se les comprueba todo con un toque.</p>
+</div>
+<details class="card box" id="rDet">
+<summary>Editar resultados a mano</summary>
+<form id="rForm">
+<p class="note" id="rInfo"></p>
+<div class="rg">
+<label class="big">El Gordo<input id="r1" inputmode="numeric" maxlength="5" autocomplete="off"></label>
+<label>2º premio<input id="r2" inputmode="numeric" maxlength="5" autocomplete="off"></label>
+<label>3º premio<input id="r3" inputmode="numeric" maxlength="5" autocomplete="off"></label>
+<label>4º premio<input id="r4_0" inputmode="numeric" maxlength="5" autocomplete="off"></label>
+<label>4º premio<input id="r4_1" inputmode="numeric" maxlength="5" autocomplete="off"></label>
+</div>
+<p class="note" style="margin-top:14px;font-weight:700">Quintos premios</p>
+<div class="rg">
+<input id="r5_0" inputmode="numeric" maxlength="5" aria-label="5º premio 1" autocomplete="off">
+<input id="r5_1" inputmode="numeric" maxlength="5" aria-label="5º premio 2" autocomplete="off">
+<input id="r5_2" inputmode="numeric" maxlength="5" aria-label="5º premio 3" autocomplete="off">
+<input id="r5_3" inputmode="numeric" maxlength="5" aria-label="5º premio 4" autocomplete="off">
+<input id="r5_4" inputmode="numeric" maxlength="5" aria-label="5º premio 5" autocomplete="off">
+<input id="r5_5" inputmode="numeric" maxlength="5" aria-label="5º premio 6" autocomplete="off">
+<input id="r5_6" inputmode="numeric" maxlength="5" aria-label="5º premio 7" autocomplete="off">
+<input id="r5_7" inputmode="numeric" maxlength="5" aria-label="5º premio 8" autocomplete="off">
+</div>
+<label style="margin-top:14px">Pedrea (100 € al décimo): pega la lista completa o solo los números que te interesen<textarea id="rPed" placeholder="La app coge todos los números de 5 cifras"></textarea></label>
+<div class="bts"><button class="pri" type="submit">Guardar resultados</button></div>
+</form>
+</details>
+<p class="warn" style="padding-bottom:120px">Incluye aproximaciones, centenas, dos últimas cifras, reintegro y pedrea, y descuenta el 20 % de Hacienda sobre lo que pase de 40.000 € por décimo (en proporción en las papeletas). Es orientativo: antes de cobrar, compruébalo en <a href="https://www.loteriasyapuestas.es" target="_blank" rel="noopener">loteriasyapuestas.es</a> o en una administración.</p>
+</section>
+<section id="v-compartir" class="view hide">
+<style>
+.sb{padding:18px;margin-bottom:14px;display:grid;gap:10px}
+.sb h3{font-size:18px;font-weight:800}
+.sl{display:grid;gap:8px}
+.sl div{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:8px 8px 8px 14px;background:var(--sf2)}
+.sl b{flex:1}
+.priv{margin:0;padding-left:20px;color:var(--mute);font-size:14px;display:grid;gap:6px}
+.priv b{color:var(--ink)}
+</style>
+<div class="sec-h"><div><h2>Compartir</h2><p class="note">Sin cuentas ni contraseñas: lo que compartes viaja dentro de un enlace.</p></div></div>
+<div class="card sb"><h3>Tu nombre</h3><p class="note" style="margin:0">Solo sirve para que tu familia vea quién le manda el enlace. Se guarda en este móvil.</p><input id="yo" maxlength="30" placeholder="Fran"></div>
+<div class="card sb"><h3>Enviar un grupo</h3><p class="note" style="margin:0">Manda por WhatsApp los números de un grupo compartido. Quien lo abra los añade a su app, y si vuelves a enviarlo se actualizan, sin tocar sus números propios.</p><div class="sl" id="shareList"></div></div>
+<div class="card sb"><h3>Recibir</h3><p class="note" style="margin:0">Si al tocar el enlace no se abre en esta app (por ejemplo, si la tienes en la pantalla de inicio del iPhone), pégalo aquí.</p><textarea id="inLink" placeholder="https://…#s=…" style="min-height:70px"></textarea><div class="bts" style="margin:0"><button class="grn" id="bInLink">Abrir enlace</button></div></div>
+<div class="card sb hide" id="outW"><h3>Enlace para enviar</h3><p class="note" style="margin:0">Cópialo y pégalo en WhatsApp.</p><textarea id="outLink" readonly style="min-height:90px;font-size:13px"></textarea></div>
+<div class="card sb"><h3>Copia de seguridad</h3><p class="note" style="margin:0">Todo vive en este navegador. Si borras los datos del navegador o cambias de móvil se pierde, así que descarga una copia de vez en cuando.</p><div class="bts" style="margin:0"><button id="bExp">Descargar copia</button><label class="btn" for="fImp">Restaurar copia</label><input type="file" id="fImp" accept="application/json,.json" class="vh"></div></div>
+<div class="card sb"><h3>Privacidad</h3><ul class="priv">
+<li><b>No hay usuarios ni servidor de datos.</b> La página es solo un archivo: cada persona guarda sus números en su propio móvil.</li>
+<li><b>Los enlaces llevan los datos después del #.</b> Esa parte nunca se envía a ningún servidor; solo la ven quienes reciben el mensaje.</li>
+<li><b>Las fotos no salen del móvil.</b> El número se lee en el propio teléfono; la primera vez se descarga el lector (unos MB).</li>
+</ul></div>
+<div style="height:110px"></div>
+</section>
+</main>
+
+<button class="fab pri" id="fab" aria-label="Añadir número"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Añadir</button>
+<style>
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:8;min-height:56px;border-radius:999px;padding:0 22px;font-size:16px;box-shadow:0 10px 24px rgb(192 17 42/.35)}
+.ov{position:fixed;inset:0;background:rgb(6 20 14/.55);display:flex;align-items:flex-end;justify-content:center;z-index:20;backdrop-filter:blur(2px)}
+.sh{background:var(--bg);width:100%;max-width:600px;max-height:94vh;overflow:auto;border-radius:22px 22px 0 0;display:flex;flex-direction:column}
+@media(min-width:720px){.ov{align-items:center}.sh{border-radius:22px}}
+.sh .hd{display:flex;justify-content:space-between;align-items:center;padding:16px 16px 8px;position:sticky;top:0;background:var(--bg);z-index:2}
+.sh .hd h2{font:900 26px "Playfair Display",Georgia,serif}
+.sh .bd{padding:4px 16px 16px;display:grid;gap:14px}
+.sh .ft{position:sticky;bottom:0;background:var(--sf);border-top:1px solid var(--line);padding:12px 16px max(12px,env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center}
+.sh .ft .sum{flex:1;font-size:13px;color:var(--mute)}
+.sh .ft .sum b{display:block;font-size:18px;color:var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.x{width:44px;padding:0;border-radius:50%}
+.danger{color:var(--red)}
+.sw{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.sw button{width:40px;min-height:40px;padding:0;border-radius:50%;background:var(--c);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--line)}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.act{display:grid;gap:10px;padding:8px 16px max(18px,env(safe-area-inset-bottom))}
+.act .btn,.act button{min-height:60px;justify-content:flex-start;padding:0 18px;font-size:17px;border-radius:16px}
+.act small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.act span{text-align:left}
+</style>
+
+<div class="ov hide" id="aOv">
+<div class="sh" role="dialog" aria-modal="true" aria-labelledby="aT">
+<div class="hd"><h2 id="aT">Añadir número</h2><button class="x ghost" data-close="aOv" aria-label="Cerrar">✕</button></div>
+<div class="act">
+<label class="btn pri" for="fFoto"><span>Hacer o subir foto<small style="color:#ffd9de">El número se lee en tu móvil</small></span></label>
+<button data-add="1"><span>Escribir a mano<small>Número, grupo y cuánto juegas</small></span></button>
+</div>
+</div>
+</div>
+<input type="file" id="fFoto" accept="image/*" class="vh">
+
+<div class="ov hide" id="nOv">
+<style>
+.nn{font:900 46px "Playfair Display",Georgia,serif!important;letter-spacing:.1em;text-align:center;color:var(--red)!important;background:var(--sf);min-height:72px!important;border-width:2px!important}
+.dup{font-size:13px;font-weight:600;color:var(--goldink);margin:6px 0 0}
+.phs{display:flex;gap:8px;overflow-x:auto;align-items:center}
+.phs .p{position:relative;flex:none}
+.phs img{width:76px;height:58px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block;cursor:zoom-in}
+.phs .p button{position:absolute;top:-6px;right:-6px;width:24px;min-height:24px;padding:0;border-radius:50%;font-size:12px}
+.phs .btn{flex:none;min-height:58px;border-style:dashed;font-size:14px}
+.ai{font-size:14px;color:var(--mute);margin:0}
+.ai.on{color:var(--goldink);font-weight:700}
+.cand{min-height:34px;padding:0 10px;border-radius:999px;font:800 15px "Playfair Display",serif;letter-spacing:.05em;margin:4px 2px 0}
+.jh{display:flex;justify-content:space-between;align-items:center}
+.jh h3{font-size:16px;font-weight:800}
+.jc{border:1px solid var(--line);border-left:6px solid var(--g);border-radius:16px;background:var(--sf);padding:14px;display:grid;gap:12px}
+.jc .t{display:flex;gap:8px}
+.jc .t select{flex:1;margin:0}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--sf);margin-top:6px}
+.step button{border:0;width:44px;padding:0;font-size:20px;background:transparent}
+.step input{border:0;text-align:center;font-weight:800;min-height:44px;padding:0;margin:0;-moz-appearance:textfield}
+.step input::-webkit-inner-spin-button{display:none}
+.jt{display:flex;justify-content:space-between;align-items:baseline;background:var(--sf2);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--mute)}
+.jt b{font-size:18px;color:var(--ink)}
+.qk{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.qk button{min-height:36px;padding:0 12px;font-size:14px;border-radius:999px}
+.more summary{cursor:pointer;font-weight:700;color:var(--mute);font-size:14px;min-height:40px;display:flex;align-items:center}
+.more>div{display:grid;gap:12px;padding-top:6px}
+.br{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.9fr) 40px;gap:8px;align-items:end;border-bottom:1px solid var(--line);padding-bottom:10px}
+.br .n2{font:900 24px "Playfair Display",Georgia,serif;letter-spacing:.06em;text-align:center;color:var(--red)}
+.br select,.br input{padding:8px}
+.qg{display:flex;gap:10px;align-items:center;background:var(--sf2);border:1px dashed var(--line);border-radius:14px;padding:12px;font-size:14px}
+.qg button{flex:none}
+</style>
+<form class="sh" id="nForm" role="dialog" aria-modal="true" aria-labelledby="nT">
+<div class="hd"><h2 id="nT">Nuevo número</h2><button type="button" class="x ghost" data-close="nOv" aria-label="Cerrar">✕</button></div>
+<div class="bd">
+<div class="phs" id="phs"></div>
+<p class="ai" id="nAi"></p>
+<div id="oneTop">
+<label>Número<input id="nNum" class="nn" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="00000"></label>
+<p class="dup hide" id="nDup"></p>
+</div>
+<div id="nBatch" class="hide" style="display:grid;gap:10px"></div>
+<div class="qg hide" id="nQg"><span style="flex:1">Aún no tienes grupos de juego.</span><button type="button" class="grn" data-quick="1">Crear «Míos» y «Familia»</button></div>
+<div id="jWrap">
+<div class="jh"><h3>Jugadas de este número</h3></div>
+<div id="jList" style="display:grid;gap:12px;margin-top:10px"></div>
+<button type="button" id="jAdd" style="width:100%;margin-top:10px;border-style:dashed">Añadir otra jugada (otro grupo o importe)</button>
+</div>
+<details class="more" id="nMore"><summary>Serie, fracción, administración y notas</summary><div>
+<div class="row"><label>Serie<input id="nSer" inputmode="numeric" maxlength="4"></label><label>Fracción<input id="nFra" inputmode="numeric" maxlength="3"></label></div>
+<label>Administración<input id="nAdm" maxlength="60"></label>
+<label>Notas<input id="nNot" maxlength="140"></label>
+</div></details>
+<button type="button" id="nDel" class="danger hide" style="width:100%">Eliminar este número</button>
+</div>
+<div class="ft"><div class="sum">Total en este número<b id="nTot">0 €</b></div><button type="button" data-close="nOv">Cancelar</button><button type="submit" class="pri" id="nSave">Guardar</button></div>
+</form>
+</div>
+
+<div class="ov hide" id="gOv">
+<form class="sh" id="gForm" role="dialog" aria-modal="true" aria-labelledby="gT">
+<div class="hd"><h2 id="gT">Nuevo grupo</h2><button type="button" class="x ghost" data-close="gOv" aria-label="Cerrar">✕</button></div>
+<div class="bd">
+<label>Nombre<input id="gNom" maxlength="40" placeholder="Familia" required></label>
+<div><label>Tipo</label><div class="seg" id="gTip" style="margin-top:6px;flex-wrap:wrap"><button type="button" data-t="propio">Propios</button><button type="button" data-t="familia">Familia</button><button type="button" data-t="amigos">Amigos</button><button type="button" data-t="trabajo">Trabajo</button></div></div>
+<div><label>Color</label><div class="sw" id="gSw"></div></div>
+<label>Quiénes participan (separados por comas)<input id="gMie" maxlength="300" placeholder="Yo, Ana, Papá, Mamá"></label>
+<div><label>Cómo se reparte</label><div class="seg" id="gModo" style="margin-top:6px"><button type="button" data-m="porcentaje">Por porcentaje</button><button type="button" data-m="decimo">Por décimo</button></div>
+<p class="note" id="gModoTxt"></p></div>
+<div id="gPctW"><label>Mi parte de todo el grupo (%)<input id="gPct" type="number" inputmode="decimal" min="0" max="100" step="any" value="100"></label>
+<div class="qk" id="gPctQ"></div></div>
+</div>
+<div class="ft"><button type="button" id="gDel" class="danger ghost hide">Borrar</button><span style="flex:1"></span><button type="button" data-close="gOv">Cancelar</button><button type="submit" class="pri">Guardar</button></div>
+</form>
+</div>
+
+<div class="ov hide" id="iOv">
+<div class="sh" role="dialog" aria-modal="true" aria-labelledby="iT">
+<div class="hd"><h2 id="iT">Recibido</h2><button type="button" class="x ghost" data-close="iOv" aria-label="Cerrar">✕</button></div>
+<div class="bd" id="iBody"></div>
+<div class="ft"><span style="flex:1"></span><button type="button" data-close="iOv">Ahora no</button><button type="button" class="pri" id="iOk">Añadir a mi app</button></div>
+</div>
+</div>
+<div class="ov hide" id="lOv" style="align-items:center;padding:16px"><img id="lImg" alt="Foto del décimo" style="max-width:100%;max-height:88vh;border-radius:14px;box-shadow:var(--sh)"><button class="x" data-close="lOv" aria-label="Cerrar" style="position:fixed;top:16px;right:16px">✕</button></div>
+
+<div id="toast" role="status" aria-live="polite" style="position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:700;font-size:15px;z-index:40;max-width:90vw;display:none;box-shadow:var(--sh)"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>{n=+n||0;return n.toLocaleString('es-ES',{style:'currency',currency:'EUR',useGrouping:'always',minimumFractionDigits:0,maximumFractionDigits:Math.abs(n%1)>.004?2:0})};
+const pad5=v=>{const d=String(v??'').replace(/\D/g,'');return d?d.slice(0,5).padStart(5,'0'):''};
+const val=id=>document.getElementById(id).value.trim();
+const setV=(id,v)=>{document.getElementById(id).value=v??''};
+const numf=v=>{const n=parseFloat(String(v??'').replace(',','.'));return isFinite(n)?n:NaN};
+const r2=n=>Math.round(n*100)/100;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const COLORS=['#c0112a','#14563e','#d9a441','#1f5fbf','#7a3fb0','#0e7f86','#b5541c'];
+const okColor=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:'#8a958f';
+const TIPOS={propio:'Propios',familia:'Familia',amigos:'Amigos',trabajo:'Trabajo'};
+const FMT={decimo:{n:'Décimo',p:20},papeleta:{n:'Papeleta',p:5}};
+const LK='loteria-navidad-2026-web';
+const S={num:{},grp:{},res:null};
+let ready=false,filt='all',q='',lastGrp=null,cur=null,gCur=null,resDirty=false,incoming=null;
+S.yo='';
+
+function toast(t){const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',3400)}
+function openOv(id){$('#'+id).classList.remove('hide');document.body.style.overflow='hidden'}
+function hideOv(id){$('#'+id).classList.add('hide');if(!document.querySelector('.ov:not(.hide)'))document.body.style.overflow=''}
+
+/* ---------- guardado: solo en este dispositivo ---------- */
+function saveLocal(){try{localStorage.setItem(LK,JSON.stringify({v:3,yo:S.yo,num:S.num,grp:S.grp,res:S.res}));return true}catch(e){toast('No se ha podido guardar en este navegador');return false}}
+function loadLocal(){try{const o=JSON.parse(localStorage.getItem(LK)||'{}');S.grp=o.grp||{};S.res=o.res||null;S.num=o.num||{};S.yo=o.yo||''}catch(e){}}
+async function put(c,id,obj){if(c==='res')S.res=obj;else S[c][id]=obj;render();saveLocal()}
+async function del(c,id){delete S[c][id];render();saveLocal()}
+/* fotos en IndexedDB */
+let idbP=null;
+const idb=()=>idbP||(idbP=new Promise((ok,ko)=>{try{const r=indexedDB.open('loteria-fotos',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)}catch(e){ko(e)}}));
+async function idbDo(mode,fn){const d=await idb();return new Promise((ok,ko)=>{const t=d.transaction('f',mode),st=t.objectStore('f'),r=fn(st);t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>ko(t.error)})}
+const fotoPut=(id,b)=>idbDo('readwrite',s=>s.put(b,id));
+const fotoGet=id=>idbDo('readonly',s=>s.get(id));
+const fotoDel=id=>idbDo('readwrite',s=>s.delete(id)).catch(()=>{});
+const URLS={},LOADING={};let rf=0;
+function furl(id){if(URLS[id])return URLS[id];if(!LOADING[id]){LOADING[id]=1;fotoGet(id).then(b=>{if(b){URLS[id]=URL.createObjectURL(b);cancelAnimationFrame(rf);rf=requestAnimationFrame(()=>{render();if(cur)drawPh()})}}).catch(()=>{})}return''}
+
+/* ---------- premios (por décimo de 20 €) ---------- */
+function prizes(num,R){
+  const out=[];if(!R||!num)return{t:0,out};
+  const N=+num,cen=Math.floor(N/100),P=v=>{const d=pad5(v);return d?+d:null};
+  const g=P(R.gordo),s2=P(R.segundo),s3=P(R.tercero);
+  const c4=(R.cuartos||[]).map(P).filter(x=>x!==null),c5=(R.quintos||[]).map(P).filter(x=>x!==null);
+  const add=(l,a)=>out.push([l,a]);
+  [[g,400000,'El Gordo'],[s2,125000,'Segundo premio'],[s3,50000,'Tercer premio'],...c4.map(x=>[x,20000,'Cuarto premio']),...c5.map(x=>[x,6000,'Quinto premio'])].forEach(([p,a,l])=>{if(p===N)add(l,a)});
+  [[g,2000,'Gordo'],[s2,1250,'2º premio'],[s3,960,'3º premio']].forEach(([p,a,l])=>{if(p!==null&&(N===(p+99999)%100000||N===(p+1)%100000))add('Aproximación al '+l,a)});
+  [[g,'Gordo'],[s2,'2º premio'],[s3,'3º premio'],...c4.map(x=>[x,'4º premio'])].forEach(([p,l])=>{if(p!==null&&p!==N&&Math.floor(p/100)===cen)add('Centena del '+l,100)});
+  [[g,'Gordo'],[s2,'2º premio'],[s3,'3º premio']].forEach(([p,l])=>{if(p!==null&&p!==N&&p%100===N%100)add('Dos últimas cifras del '+l,100)});
+  if(g!==null&&g!==N&&g%10===N%10)add('Reintegro',20);
+  if((R.pedrea||[]).includes(num))add('Pedrea',100);
+  return{t:out.reduce((s,x)=>s+x[1],0),out};
+}
+const jTot=j=>(+j.cant||0)*(+j.importe||0);
+const members=g=>(g?.miembros||[]).filter(Boolean);
+const modo=g=>g?(g.modo==='decimo'?'decimo':'porcentaje'):'none';
+const pct=g=>{const v=+(g?.porcentaje??g?.parte??100);return isFinite(v)?Math.min(100,Math.max(0,v)):100};
+const autoMia=(j,g)=>r2(jTot(j)/Math.max(1,members(g).length||1));
+function share(j){
+  const g=S.grp[j.grupo],T=jTot(j);
+  if(!g)return 1;
+  if(modo(g)==='decimo'){const m=j.mia==null||j.mia===''?autoMia(j,g):+j.mia;return T>0?Math.min(1,Math.max(0,m/T)):0}
+  return pct(g)/100;
+}
+function calcJ(num,j){const p=prizes(num,S.res),J=jTot(j),gross=p.t*J/20,net=gross-0.2*Math.max(0,gross-2000*J),sh=share(j);return{p,J,gross,net,sh,mine:net*sh,mineJ:J*sh}}
+function calcN(n){
+  const cs=(n.jugadas||[]).map(j=>[j,calcJ(n.num,j)]),p=prizes(n.num,S.res);
+  const s=k=>cs.reduce((a,[,c])=>a+c[k],0);
+  return{cs,p,J:s('J'),gross:s('gross'),net:s('net'),mine:s('mine'),mineJ:s('mineJ')};
+}
+const hasRes=()=>!!(S.res&&(S.res.gordo||(S.res.pedrea||[]).length||(S.res.quintos||[]).some(Boolean)));
+const units=j=>{const c=+j.cant||1;return j.formato==='papeleta'?(c===1?'1 papeleta':c+' papeletas'):(c===1?'1 décimo':c+' décimos')};
+
+/* ---------- pintar ---------- */
+const grpName=id=>S.grp[id]?.nombre||'Sin grupo';
+const grpColor=id=>okColor(S.grp[id]?.color);
+const nums=()=>Object.values(S.num).sort((a,b)=>(a.num||'').localeCompare(b.num||''));
+const grps=()=>Object.values(S.grp).sort((a,b)=>(a.creado||0)-(b.creado||0)||(a.nombre||'').localeCompare(b.nombre||'','es'));
+function inFilt(n){
+  if(q&&!n.num.includes(q))return false;
+  if(filt==='all')return true;
+  return (n.jugadas||[]).some(j=>filt==='none'?!S.grp[j.grupo]:j.grupo===filt);
+}
+function render(){
+  const all=nums(),cs=all.map(n=>[n,calcN(n)]),R=hasRes();
+  const tot=k=>cs.reduce((a,[,c])=>a+c[k],0);
+  const js=all.flatMap(n=>n.jugadas||[]),nd=js.filter(j=>j.formato!=='papeleta').reduce((a,j)=>a+(+j.cant||0),0),np=js.filter(j=>j.formato==='papeleta').reduce((a,j)=>a+(+j.cant||0),0);
+  $('#kJ').textContent=eur(tot('J'));$('#kJs').textContent='pongo yo '+eur(tot('mineJ'));
+  $('#kN').textContent=all.length;$('#kNs').textContent=[nd+(nd===1?' décimo':' décimos'),np?np+(np===1?' papeleta':' papeletas'):''].filter(Boolean).join(' · ');
+  $('#kP').textContent=R?eur(tot('gross')):'—';$('#kPs').textContent=R?(k=>k+(k===1?' número con premio':' números con premio'))(cs.filter(([,c])=>c.p.t>0).length):'tras el sorteo';
+  $('#kM').textContent=R?eur(tot('mine')):'—';
+  // filtros
+  const gs=grps(),noG=js.some(j=>!S.grp[j.grupo]);
+  const chips=[['all','Todos',null],...gs.map(g=>[g.id,g.nombre,okColor(g.color)]),...(noG?[['none','Sin grupo','#8a958f']]:[])];
+  if(!chips.some(c=>c[0]===filt))filt='all';
+  $('#chips').innerHTML=chips.length>1?chips.map(([id,n,c])=>`<button data-f="${esc(id)}" aria-pressed="${filt===id}" ${c?`style="--g:${c}"`:''}>${c?'<i></i>':''}${esc(n)}</button>`).join(''):'';
+  const vis=cs.filter(([n])=>inFilt(n));
+  $('#list').innerHTML=vis.map(([n,c])=>{
+    const chipsJ=c.cs.map(([j,cj])=>`<span class="jp" style="--g:${grpColor(j.grupo)}"><i></i>${esc(grpName(j.grupo))} <em>${esc(units(j))} · ${esc(eur(cj.J))}${cj.sh<.999?' · mío '+esc(eur(cj.mineJ)):''}</em></span>`).join('');
+    const rib=R?(c.p.t?`<div class="rib y"><span>${esc(c.p.out.map(x=>x[0]).join(' + '))}</span><span>me tocan ${esc(eur(c.mine))}</span></div>`:'<div class="rib n"><span>Sin premio</span></div>'):'';
+    const ph=(n.fotos||[]).map(furl).find(Boolean);
+    return `<button class="tk" data-id="${esc(n.id)}"><div class="h"><span class="num">${esc(n.num)}</span>${ph?`<img class="ph" src="${esc(ph)}" alt="">`:''}<span class="tot"><b>${esc(eur(c.J))}</b><small>jugados</small></span></div><div class="js">${chipsJ||'<span class="note">Sin jugadas</span>'}</div>${rib}</button>`;
+  }).join('');
+  $('#empty').classList.toggle('hide',all.length>0||!ready);
+  if(all.length&&!vis.length)$('#list').innerHTML='<p class="note" style="grid-column:1/-1">No hay números con este filtro.</p>';
+  $('#bCopy').classList.toggle('hide',!all.length);
+  // grupos
+  $('#gEmpty').classList.toggle('hide',gs.length>0||!ready);
+  $('#gList').innerHTML=gs.map(g=>{
+    const jj=all.flatMap(n=>(n.jugadas||[]).filter(j=>j.grupo===g.id).map(j=>calcJ(n.num,j)));
+    const nn=all.filter(n=>(n.jugadas||[]).some(j=>j.grupo===g.id)).length;
+    const J=jj.reduce((a,c)=>a+c.J,0),M=jj.reduce((a,c)=>a+c.mineJ,0),W=jj.reduce((a,c)=>a+c.mine,0),G=jj.reduce((a,c)=>a+c.gross,0);
+    const m=members(g),w=J?Math.round(M/J*100):0;
+    const md=modo(g)==='decimo'?'Reparto por décimo':'Mi parte '+(Math.round(pct(g)*10)/10)+' %';
+    return `<div class="card gc" style="--g:${okColor(g.color)}"><div class="top"></div><div class="in"><div class="t"><div><h3>${esc(g.nombre)}</h3><div class="bdg"><span>${esc(TIPOS[g.tipo]||'Grupo')}</span><span>${esc(md)}</span>${m.length?`<span>${m.length} personas</span>`:''}${g.de?`<span>de ${esc(g.de)}</span>`:''}</div></div></div>
+<div class="gk"><div><b>${nn}</b><span>números</span></div><div><b>${esc(eur(J))}</b><span>jugado</span></div><div><b>${esc(eur(M))}</b><span>pongo yo</span></div></div>
+<div class="bar"><i style="width:${w}%"></i></div><div class="lb"><span>Mi parte del grupo</span><span>${w} %</span></div>
+${R?`<div class="pz">Premio del grupo ${esc(eur(G))} · me toca ${esc(eur(W))}</div>`:''}
+${m.length?`<div class="mem">${m.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
+<div class="bt"><button data-gv="${esc(g.id)}">Ver</button><button data-ge="${esc(g.id)}">Editar</button><button data-gs="${esc(g.id)}">Enviar</button></div></div></div>`;
+  }).join('');
+  $('#shareList').innerHTML=gs.length?gs.map(g=>`<div><span class="dot" style="--g:${okColor(g.color)}"></span><b>${esc(g.nombre)}</b><button class="grn" data-gs="${esc(g.id)}">Enviar</button></div>`).join(''):'<p class="note" style="margin:0">Crea primero un grupo en la pestaña Grupos.</p>';
+  // resultados
+  drawResView();
+  const win=cs.filter(([,c])=>c.p.t>0);
+  $('#mine').innerHTML=!R?'<p class="note">Cuando guardes los resultados verás aquí qué números tienen premio y cuánto te toca de cada jugada.</p>':
+    !all.length?'<p class="note">Añade tus números para comprobarlos.</p>':
+    !win.length?'<p class="note">Ninguno de tus números tiene premio con los resultados guardados.</p>':
+    win.map(([n,c])=>`<div class="pi"><span class="num">${esc(n.num)}</span><span>${esc(c.p.out.map(x=>x[0]).join(' + '))} · ${esc(eur(c.p.t))} al décimo<small>${esc(c.cs.map(([j,cj])=>grpName(j.grupo)+': '+eur(cj.gross)+' bruto, mío '+eur(cj.mine)).join(' · '))}</small></span><b>${esc(eur(c.mine))}<small>me toca</small></b></div>`).join('')+
+    `<div class="tot"><span>Total que me toca, neto</span><span>${esc(eur(win.reduce((a,[,c])=>a+c.mine,0)))}</span></div>`;
+}
+function drawResView(){
+  const R=S.res,el=$('#rView');
+  if(!hasRes()){el.innerHTML='<h3>Resultados del sorteo</h3><div class="gordo"><span class="ball" style="opacity:.55">?????</span><span><b>Aún sin resultados</b><small>El 22 de diciembre, pega el texto de una web, escríbelos a mano o abre el enlace que te manden.</small></span></div>';$('#rDet').open=true;return}
+  const b=(l,v)=>v?`<div><span class="ball">${esc(v)}</span>${esc(l)}</div>`:'';
+  el.innerHTML=`<h3>Resultados del sorteo</h3><div class="gordo"><span class="ball">${esc(R.gordo||'—')}</span><span><small>El Gordo</small><b>400.000 € al décimo</b></span></div><div class="rl">${b('2º',R.segundo)}${b('3º',R.tercero)}${(R.cuartos||[]).map(v=>b('4º',v)).join('')}${(R.quintos||[]).map(v=>b('5º',v)).join('')}</div><p class="meta">${R.act?'Guardados el '+esc(new Date(R.act).toLocaleString('es-ES',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})):''}${R.fuente?' · '+esc(R.fuente):''}${R.pedrea?.length?' · '+R.pedrea.length+' números de pedrea':''}</p>`;
+}
+
+/* ---------- vistas ---------- */
+function route(){
+  const h=location.hash.slice(1),v=['numeros','grupos','resultados','compartir'].includes(h)?h:'numeros';
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('hide',s.id!=='v-'+v));
+  document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+}
+addEventListener('hashchange',route);
+function tick(){
+  const T=new Date(2026,11,22,9,0,0),now=new Date(),ms=T-now;
+  if(ms<=0){$('#cd').innerHTML='';$('#cdtxt').textContent=now<new Date(2026,11,22,14,30)?'¡El sorteo está en marcha! Ve a Resultados.':'Sorteo celebrado el 22 de diciembre de 2026';return}
+  const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;
+  $('#cd').innerHTML=[[d,d===1?'día':'días'],[h,'horas'],[m,'min']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+}
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-close]');if(c){const id=c.dataset.close;if(id==='nOv')closeN();else hideOv(id);return}
+  if(e.target.classList.contains('ov')){const id=e.target.id;if(id==='nOv')closeN();else hideOv(id);return}
+  if(e.target.closest('[data-add]')){if(!ready)return;hideOv('aOv');openN(null,true);return}
+  if(e.target.closest('[data-quick]')){quickGroups();return}
+  if(e.target.closest('[data-ng]')){openG(null)}
+});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;const o=[...document.querySelectorAll('.ov:not(.hide)')].pop();if(o){if(o.id==='nOv')closeN();else hideOv(o.id)}});
+$('#fab').addEventListener('click',()=>{if(ready)openOv('aOv')});
+$('#list').addEventListener('click',e=>{const b=e.target.closest('.tk');if(b)openN(b.dataset.id,false)});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){filt=b.dataset.f;render()}});
+$('#q').addEventListener('input',e=>{q=e.target.value.replace(/\D/g,'');render()});
+
+/* ---------- formulario de número ---------- */
+function newJ(grupo,formato,importe){
+  const f=formato||'decimo';
+  return{id:uid(),grupo:grupo??'',formato:f,cant:1,importe:importe??FMT[f].p,mia:null,tiene:''};
+}
+function defGrp(){if(lastGrp!==null&&(lastGrp===''||S.grp[lastGrp]))return lastGrp;const g=grps();return g[0]?.id||''}
+function grpOpts(sel){return grps().map(g=>`<option value="${esc(g.id)}" ${g.id===sel?'selected':''}>${esc(g.nombre)}</option>`).join('')+`<option value="" ${!S.grp[sel]?'selected':''}>Sin grupo (todo mío)</option>`}
+function openN(id,focus){
+  const n=id?S.num[id]:null;
+  cur={id,num:n?.num||'',fotos:[...(n?.fotos||[])],ups:[],jugadas:n?(n.jugadas||[]).map(j=>({...j})):[newJ(defGrp())],batch:null,saved:false};
+  if(!cur.jugadas.length)cur.jugadas.push(newJ(defGrp()));
+  $('#nT').textContent=id?'Número '+n.num:'Nuevo número';
+  setV('nNum',cur.num);setV('nSer',n?.serie);setV('nFra',n?.fraccion);setV('nAdm',n?.admin);setV('nNot',n?.notas);
+  $('#nMore').open=!!(n&&(n.serie||n.fraccion||n.admin||n.notas));
+  $('#nAi').textContent='';$('#nAi').className='ai';
+  const d=$('#nDel');d.classList.toggle('hide',!id);d.textContent='Eliminar este número';d.dataset.arm='';
+  setBatch(null);drawPh();drawJ();dup();
+  openOv('nOv');
+  if(focus)setTimeout(()=>$('#nNum').focus(),80);
+}
+function closeN(){
+  hideOv('nOv');
+  cur=null;
+}
+function drawPh(){
+  const ex=cur.fotos.map((f,i)=>`<div class="p"><img src="${esc(furl(f))}" alt="Foto ${i+1}" data-zoom="1"><button type="button" data-rf="${i}" aria-label="Quitar foto">✕</button></div>`);
+  const nw=cur.ups.map((u,i)=>`<div class="p"><img src="${esc(u.url)}" alt="Foto nueva" data-zoom="1"><button type="button" data-ru="${i}" aria-label="Quitar foto">✕</button></div>`);
+  $('#phs').innerHTML=ex.join('')+nw.join('')+'<label class="btn" for="fFoto2">'+(ex.length+nw.length?'Añadir foto':'Añadir foto del décimo')+'</label><input type="file" id="fFoto2" accept="image/*" class="vh">';
+}
+$('#phs').addEventListener('click',e=>{
+  const t=e.target;
+  if(t.dataset.zoom){$('#lImg').src=t.src;openOv('lOv');return}
+  if(t.dataset.rf!=null){cur.fotos.splice(+t.dataset.rf,1);drawPh()}
+  if(t.dataset.ru!=null){cur.ups.splice(+t.dataset.ru,1);drawPh()}
+});
+$('#phs').addEventListener('change',e=>{if(e.target.id==='fFoto2'){const f=e.target.files[0];e.target.value='';if(f&&cur)handlePhoto(f,true)}});
+function dup(){
+  const p=pad5(val('nNum')),o=p.length===5&&Object.values(S.num).find(x=>x.num===p&&x.id!==cur.id);
+  $('#nDup').classList.toggle('hide',!o);
+  if(o)$('#nDup').textContent='Ya tienes el '+p+' con '+(o.jugadas||[]).length+' jugada(s): al guardar se añadirán estas jugadas a ese número.';
+}
+$('#nNum').addEventListener('input',dup);
+function jCard(j,i){
+  const g=S.grp[j.grupo],md=modo(g),T=jTot(j),m=members(g);
+  let rep='';
+  if(md==='decimo'){
+    const a=autoMia(j,g);
+    rep=`<div><label>Mi parte de esta jugada (€)<input data-k="mia" type="number" inputmode="decimal" min="0" step="any" value="${j.mia==null?'':esc(j.mia)}" placeholder="${esc(eur(a))}${m.length>1?' (entre '+m.length+')':''}"></label><div class="qk"><button type="button" data-q="1">Todo</button><button type="button" data-q="0.5">La mitad</button>${+j.cant>1?`<button type="button" data-q="u">1 ${j.formato==='papeleta'?'papeleta':'décimo'}</button>`:''}${m.length>1?`<button type="button" data-q="${1/m.length}">Entre ${m.length}</button>`:''}</div></div>`;
+  }else if(md==='porcentaje')rep=`<p class="note" style="margin:0">Reparto del grupo: tu parte es el ${Math.round(pct(g)*10)/10} %, es decir <b data-mine>${esc(eur(T*pct(g)/100))}</b>.</p>`;
+  else rep='<p class="note" style="margin:0">Sin grupo: cuenta como tuyo entero.</p>';
+  return `<div class="jc" data-i="${i}" style="--g:${grpColor(j.grupo)}">
+<div class="t"><select data-k="grupo" aria-label="Grupo">${grpOpts(j.grupo)}</select>${cur.jugadas.length>1?`<button type="button" class="x" data-rm="1" aria-label="Quitar jugada">✕</button>`:''}</div>
+<div class="seg"><button type="button" data-fmt="decimo" aria-pressed="${j.formato!=='papeleta'}">Décimo</button><button type="button" data-fmt="papeleta" aria-pressed="${j.formato==='papeleta'}">Papeleta</button></div>
+<div class="row"><div><label>Cuántos${j.formato==='papeleta'?' (papeletas)':' (décimos)'}</label><div class="step"><button type="button" data-st="-1" aria-label="Menos">−</button><input data-k="cant" type="number" inputmode="numeric" min="1" value="${esc(j.cant)}" aria-label="Cantidad"><button type="button" data-st="1" aria-label="Más">+</button></div></div>
+<label>Juegas en cada ${j.formato==='papeleta'?'papeleta':'décimo'} (€)<input data-k="importe" type="number" inputmode="decimal" min="0" step="any" value="${esc(j.importe)}"></label></div>
+<div class="jt"><span>Juegas en esta jugada</span><b data-tot>${esc(eur(T))}</b></div>
+${rep}
+<label>¿Quién lo guarda?<input data-k="tiene" maxlength="40" value="${esc(j.tiene)}" list="dl${i}" placeholder="${m.length?esc(m[0]):'Yo'}"><datalist id="dl${i}">${m.map(x=>`<option value="${esc(x)}">`).join('')}</datalist></label>
+</div>`;
+}
+function drawJ(){
+  $('#jList').innerHTML=cur.jugadas.map(jCard).join('');
+  $('#nQg').classList.toggle('hide',grps().length>0);
+  sumN();
+}
+function sumN(){
+  if(!cur)return;
+  if(cur.batch){const t=cur.batch.reduce((a,r)=>a+(numf(r.importe)||0),0);$('#nTot').textContent=eur(t)+' en '+cur.batch.length+' números';return}
+  const T=cur.jugadas.reduce((a,j)=>a+jTot(j),0),M=cur.jugadas.reduce((a,j)=>a+jTot(j)*share(j),0);
+  $('#nTot').textContent=eur(T)+(Math.abs(T-M)>.004?' · mío '+eur(M):'');
+}
+function refreshCard(i){
+  const card=$('#jList').querySelector(`.jc[data-i="${i}"]`),j=cur.jugadas[i];if(!card)return;
+  card.querySelector('[data-tot]').textContent=eur(jTot(j));
+  const g=S.grp[j.grupo],mi=card.querySelector('[data-mine]');if(mi)mi.textContent=eur(jTot(j)*pct(g)/100);
+  const ma=card.querySelector('[data-k="mia"]');if(ma&&j.mia==null)ma.placeholder=eur(autoMia(j,g))+(members(g).length>1?' (entre '+members(g).length+')':'');
+  sumN();
+}
+$('#jList').addEventListener('input',e=>{
+  const card=e.target.closest('.jc'),k=e.target.dataset.k;if(!card||!k||k==='grupo')return;
+  const i=+card.dataset.i,j=cur.jugadas[i],v=e.target.value;
+  if(k==='cant')j.cant=Math.max(0,Math.round(numf(v)||0));
+  else if(k==='importe')j.importe=Math.max(0,numf(v)||0);
+  else if(k==='mia')j.mia=v.trim()===''?null:Math.max(0,numf(v)||0);
+  else j[k]=v;
+  refreshCard(i);
+});
+$('#jList').addEventListener('change',e=>{
+  const card=e.target.closest('.jc');if(!card||e.target.dataset.k!=='grupo')return;
+  const j=cur.jugadas[+card.dataset.i];j.grupo=e.target.value;j.mia=null;drawJ();
+});
+$('#jList').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const card=b.closest('.jc');if(!card)return;
+  const i=+card.dataset.i,j=cur.jugadas[i];
+  if(b.dataset.rm){cur.jugadas.splice(i,1);drawJ();return}
+  if(b.dataset.fmt){if(j.formato!==b.dataset.fmt){if(+j.importe===FMT[j.formato].p)j.importe=FMT[b.dataset.fmt].p;j.formato=b.dataset.fmt;drawJ()}return}
+  if(b.dataset.st){j.cant=Math.max(1,(+j.cant||0)+ +b.dataset.st);card.querySelector('[data-k="cant"]').value=j.cant;refreshCard(i);return}
+  if(b.dataset.q){const T=jTot(j);j.mia=r2(b.dataset.q==='u'?+j.importe:T*+b.dataset.q);card.querySelector('[data-k="mia"]').value=j.mia;refreshCard(i)}
+});
+$('#jAdd').addEventListener('click',()=>{const l=cur.jugadas[cur.jugadas.length-1];cur.jugadas.push(newJ(l?.grupo??defGrp(),l?.formato,l?.importe));drawJ();$('#jList').lastElementChild?.scrollIntoView({behavior:'smooth',block:'nearest'})});
+
+/* varios números leídos de una foto */
+function setBatch(rows){
+  cur.batch=rows;
+  $('#oneTop').classList.toggle('hide',!!rows);$('#jWrap').classList.toggle('hide',!!rows);$('#nMore').classList.toggle('hide',!!rows);
+  $('#nBatch').classList.toggle('hide',!rows);
+  if(rows){$('#nT').textContent=rows.length+' números';drawBatch()}
+}
+function drawBatch(){
+  const g=cur.batchGrp??defGrp();cur.batchGrp=g;
+  $('#nBatch').innerHTML=`<label>Grupo para todos<select id="bGrp">${grpOpts(g)}</select></label>`+cur.batch.map((r,i)=>`<div class="br" data-i="${i}"><label>Número<input class="n2" data-k="num" inputmode="numeric" maxlength="5" value="${esc(r.num)}"></label><label>Tipo<select data-k="formato"><option value="decimo" ${r.formato!=='papeleta'?'selected':''}>Décimo</option><option value="papeleta" ${r.formato==='papeleta'?'selected':''}>Papeleta</option></select></label><label>Juegas €<input data-k="importe" type="number" inputmode="decimal" step="any" value="${esc(r.importe)}"></label><button type="button" class="x" data-x="1" aria-label="Quitar">✕</button></div>`).join('')+'<p class="note" style="margin:0">Si un número sale repetido se suma como otro décimo de ese número. Después puedes abrir cada número para añadir más jugadas o repartirlo.</p>';
+  sumN();
+}
+$('#nBatch').addEventListener('input',e=>{const row=e.target.closest('.br');if(!row)return;cur.batch[+row.dataset.i][e.target.dataset.k]=e.target.value;sumN()});
+$('#nBatch').addEventListener('change',e=>{if(e.target.id==='bGrp'){cur.batchGrp=e.target.value;return}const row=e.target.closest('.br');if(row&&e.target.dataset.k==='formato'){const r=cur.batch[+row.dataset.i];if(numf(r.importe)===FMT[r.formato==='papeleta'?'decimo':'papeleta'].p)r.importe=FMT[e.target.value].p;r.formato=e.target.value;drawBatch()}});
+$('#nBatch').addEventListener('click',e=>{if(!e.target.dataset.x)return;const i=+e.target.closest('.br').dataset.i;cur.batch.splice(i,1);if(cur.batch.length<2){const r=cur.batch[0];setBatch(null);$('#nT').textContent='Nuevo número';if(r){setV('nNum',r.num);cur.jugadas=[newJ(cur.batchGrp,r.formato,numf(r.importe)||FMT[r.formato].p)];drawJ();dup()}}else drawBatch()});
+
+/* fotos */
+async function shrink(f){
+  const url=URL.createObjectURL(f);
+  try{
+    const img=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=url});
+    const k=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');
+    c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    return await new Promise((ok,ko)=>c.toBlob(b=>b?ok(b):ko(new Error('blob')),'image/jpeg',.85));
+  }finally{URL.revokeObjectURL(url)}
+}
+let tessP=null;
+function loadTess(){return tessP||(tessP=new Promise((ok,ko)=>{if(window.Tesseract)return ok(window.Tesseract);const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=()=>window.Tesseract?ok(window.Tesseract):ko(new Error('t'));s.onerror=()=>{tessP=null;ko(new Error('t'))};document.head.appendChild(s)}))}
+async function gray(blob){
+  const url=URL.createObjectURL(blob);
+  try{const img=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=url});
+    const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;const x=c.getContext('2d');x.filter='grayscale(1) contrast(1.6)';x.drawImage(img,0,0);
+    return await new Promise(ok=>c.toBlob(b=>ok(b||blob),'image/png'))}catch(e){return blob}finally{URL.revokeObjectURL(url)}
+}
+async function readNumbers(blob,onp){
+  const T=await loadTess();
+  const w=await T.createWorker('eng',1,{logger:m=>{if(onp&&m.status==='recognizing text')onp(Math.round((m.progress||0)*100))}});
+  try{
+    await w.setParameters({tessedit_char_whitelist:'0123456789'});
+    const {data}=await w.recognize(await gray(blob));
+    const seen=new Map();
+    (data.words||[]).forEach(x=>{const t=String(x.text||'').replace(/\D/g,'');if(t.length!==5)return;const h=(x.bbox?.y1||0)-(x.bbox?.y0||0);if(!seen.has(t)||seen.get(t)<h)seen.set(t,h)});
+    if(!seen.size)(String(data.text||'').match(/\b\d{5}\b/g)||[]).forEach(t=>{if(!seen.has(t))seen.set(t,0)});
+    return [...seen.entries()].sort((a,b)=>b[1]-a[1]).map(e=>e[0]).slice(0,6);
+  }finally{w.terminate().catch(()=>{})}
+}
+async function handlePhoto(f,fromForm){
+  if(!fromForm)openN(null,false);
+  const me=cur;let blob;
+  try{blob=await shrink(f)}catch(e){blob=f}
+  if(cur!==me)return;
+  cur.ups.push({url:URL.createObjectURL(blob),blob});drawPh();
+  const ai=$('#nAi');
+  if(cur.id||val('nNum')){ai.textContent='Foto añadida.';return}
+  ai.className='ai on';ai.textContent='Leyendo el número en tu móvil…';
+  try{
+    const c=await readNumbers(blob,p=>{if(cur===me)ai.textContent='Leyendo el número en tu móvil… '+p+' %'});
+    if(cur!==me)return;
+    ai.className='ai';
+    if(!c.length){ai.textContent='No he encontrado el número en la foto. Escríbelo a mano.';return}
+    if(!val('nNum'))setV('nNum',c[0]);dup();
+    ai.innerHTML='Comprueba el número. '+(c.length>1?'También he visto: '+c.slice(1).map(n=>`<button type="button" class="cand" data-cand="${esc(n)}">${esc(n)}</button>`).join(' ')+` <button type="button" class="cand" data-all="${esc(c.join(','))}">Son varios décimos</button>`:'');
+  }catch(e){if(cur!==me)return;ai.className='ai';ai.textContent='No se ha podido leer la foto (¿sin conexión la primera vez?). Escribe el número a mano.'}
+}
+$('#nAi').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||!cur)return;
+  if(b.dataset.cand){setV('nNum',b.dataset.cand);dup()}
+  if(b.dataset.all){const j=cur.jugadas[0]||newJ(defGrp());cur.batchGrp=j.grupo;setBatch(b.dataset.all.split(',').map(n=>({num:n,formato:j.formato,importe:j.importe})));$('#nAi').textContent='Quita los que no sean tuyos y revisa cada número.'}
+});
+$('#fFoto').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';hideOv('aOv');if(f&&ready)handlePhoto(f,false)});
+
+/* guardar */
+const clean=j=>({id:j.id||uid(),grupo:S.grp[j.grupo]?j.grupo:'',formato:j.formato==='papeleta'?'papeleta':'decimo',cant:Math.max(1,Math.round(+j.cant||1)),importe:Math.max(0,+j.importe||0),mia:j.mia==null||j.mia===''?null:Math.max(0,+j.mia),tiene:String(j.tiene||'').trim().slice(0,40)});
+$('#nForm').addEventListener('submit',async e=>{
+  e.preventDefault();if(!cur)return;const me=cur;
+  let plan=[];
+  if(cur.batch){
+    const g=$('#bGrp')?.value??'';
+    const rows=cur.batch.filter(r=>/^\d{1,5}$/.test(String(r.num).trim()));
+    if(!rows.length){toast('Revisa los números');return}
+    plan=rows.map(r=>({num:pad5(r.num),jug:[clean({grupo:g,formato:r.formato,cant:1,importe:numf(r.importe)||FMT[r.formato].p,mia:null})],extra:{}}));
+    lastGrp=g;
+  }else{
+    if(!/^\d{1,5}$/.test(val('nNum'))){toast('El número tiene que tener hasta 5 cifras');$('#nNum').focus();return}
+    const jug=cur.jugadas.map(clean).filter(j=>j.importe>0||j.cant>0);
+    if(!jug.length){toast('Añade al menos una jugada');return}
+    plan=[{num:pad5(val('nNum')),jug,extra:{serie:val('nSer'),fraccion:val('nFra'),admin:val('nAdm'),notas:val('nNot')}}];
+    lastGrp=jug[jug.length-1].grupo;
+  }
+  $('#nSave').disabled=true;
+  const ids=[];for(const u of cur.ups){const id='f'+uid();try{await fotoPut(id,u.blob);URLS[id]=u.url;ids.push(id)}catch(e){toast('La foto no se ha podido guardar en este navegador')}}
+  $('#nSave').disabled=false;
+  if(cur!==me)return;
+  const keep=[...cur.fotos,...ids],editId=cur.id,batch=!!cur.batch;cur.saved=true;closeN();
+  const work={};let drop=null;
+  const copyN=n=>({...n,jugadas:(n.jugadas||[]).map(j=>({...j})),fotos:[...(n.fotos||[])]});
+  for(const p of plan){
+    const found=Object.values(work).find(x=>x.num===p.num)||Object.values(S.num).find(x=>x.num===p.num&&x.id!==editId);
+    if(editId&&!found){work[editId]={...S.num[editId],...p.extra,num:p.num,jugadas:p.jug,fotos:keep};continue}
+    if(!found){const id=uid();work[id]={id,num:p.num,serie:'',fraccion:'',admin:'',notas:'',...p.extra,fotos:[...keep],jugadas:p.jug,creado:Date.now()};continue}
+    const t=work[found.id]||copyN(found);
+    p.jug.forEach(j=>{
+      const m=batch&&t.jugadas.find(x=>x.grupo===j.grupo&&x.formato===j.formato&&+x.importe===+j.importe&&x.mia==null&&!x.tiene);
+      if(m)m.cant+=j.cant;else t.jugadas.push(j);
+    });
+    keep.forEach(f=>{if(!t.fotos.includes(f))t.fotos.push(f)});
+    Object.entries(p.extra).forEach(([k,v])=>{if(v&&!t[k])t[k]=v});
+    work[t.id]=t;
+    if(editId)drop=editId;
+  }
+  for(const n of Object.values(work))await put('num',n.id,n);
+  if(drop)await del('num',drop);
+  toast(plan.length>1?plan.length+' números guardados':'Número guardado');
+});
+$('#nDel').addEventListener('click',async e=>{
+  const b=e.currentTarget;if(!cur?.id)return;
+  if(!b.dataset.arm){b.dataset.arm='1';b.textContent='¿Seguro? Toca otra vez para eliminarlo con todas sus jugadas';return}
+  const id=cur.id,fotos=S.num[id]?.fotos||[];cur.saved=true;closeN();await del('num',id);
+  fotos.forEach(f=>{if(!Object.values(S.num).some(n=>(n.fotos||[]).includes(f)))fotoDel(f)});
+  toast('Número eliminado');
+});
+
+/* ---------- grupos ---------- */
+function openG(id){
+  const g=id?S.grp[id]:null;
+  gCur={id,tipo:g?.tipo||'familia',color:okColor(g?.color||COLORS[Object.keys(S.grp).length%COLORS.length]),modo:modo(g)==='decimo'?'decimo':'porcentaje'};
+  $('#gT').textContent=id?'Editar grupo':'Nuevo grupo';
+  setV('gNom',g?.nombre);setV('gMie',members(g).join(', '));setV('gPct',g?pct(g):100);
+  const d=$('#gDel');d.classList.toggle('hide',!id);d.textContent='Borrar';d.dataset.arm='';
+  drawG();openOv('gOv');setTimeout(()=>{if(!id)$('#gNom').focus()},80);
+}
+function drawG(){
+  document.querySelectorAll('#gTip button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===gCur.tipo));
+  document.querySelectorAll('#gModo button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===gCur.modo));
+  $('#gSw').innerHTML=COLORS.map(c=>`<button type="button" style="--c:${c}" data-c="${c}" aria-label="Color" aria-pressed="${c===gCur.color}"></button>`).join('');
+  $('#gPctW').classList.toggle('hide',gCur.modo!=='porcentaje');
+  $('#gModoTxt').textContent=gCur.modo==='porcentaje'?'Tienes el mismo porcentaje en todos los números del grupo. Ejemplo: entre cuatro, el 25 % de cada décimo es tuyo.':'Cada jugada lleva su propia parte en euros. Ejemplo: de 3 décimos del 12345 compartidos, pones 20 € (uno entero). Si indicas quiénes participan, se reparte a partes iguales por defecto.';
+  const n=val('gMie').split(',').map(s=>s.trim()).filter(Boolean).length;
+  $('#gPctQ').innerHTML=[100,50,...(n>1?[100/n]:[]),25,20].filter((v,i,a)=>a.indexOf(v)===i).map(v=>`<button type="button" data-p="${v}">${v===100?'Todo mío':Math.round(v*10)/10+' %'}${n>1&&Math.abs(v-100/n)<.01?' · entre '+n:''}</button>`).join('');
+}
+$('#gTip').addEventListener('click',e=>{const t=e.target.dataset.t;if(t){gCur.tipo=t;if(t==='propio'&&!gCur.id){gCur.modo='porcentaje';setV('gPct',100)}drawG()}});
+$('#gModo').addEventListener('click',e=>{const m=e.target.dataset.m;if(m){gCur.modo=m;drawG()}});
+$('#gSw').addEventListener('click',e=>{const c=e.target.dataset.c;if(c){gCur.color=c;drawG()}});
+$('#gPctQ').addEventListener('click',e=>{const p=e.target.closest('[data-p]');if(p)setV('gPct',r2(+p.dataset.p))});
+$('#gMie').addEventListener('input',()=>drawG());
+$('#gForm').addEventListener('submit',async e=>{
+  e.preventDefault();const nombre=val('gNom');if(!nombre||!ready)return;
+  const id=gCur.id||uid(),old=S.grp[id]||{};
+  const miembros=[...new Set(val('gMie').split(',').map(s=>s.trim().slice(0,30)).filter(Boolean))].slice(0,20);
+  const g={id,nombre,tipo:gCur.tipo,color:okColor(gCur.color),modo:gCur.modo,porcentaje:Math.min(100,Math.max(0,numf(val('gPct'))||0)),miembros,creado:old.creado||Date.now()};
+  const was=!!gCur.id;hideOv('gOv');await put('grp',id,g);toast(was?'Grupo actualizado':'Grupo creado');
+});
+$('#gDel').addEventListener('click',async e=>{
+  const b=e.currentTarget;if(!gCur?.id)return;
+  if(!b.dataset.arm){b.dataset.arm='1';b.textContent='¿Seguro? Sus jugadas quedarán sin grupo';return}
+  const id=gCur.id;hideOv('gOv');await del('grp',id);toast('Grupo borrado');
+});
+$('#bNewG').addEventListener('click',()=>openG(null));
+$('#gList').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.ge)openG(t.dataset.ge);if(t.dataset.gs){shareGroup(t.dataset.gs);return}if(t.dataset.gv){filt=t.dataset.gv;location.hash='numeros';render();scrollTo({top:0})}});
+async function quickGroups(){
+  if(!ready||grps().length)return;
+  const a=uid(),b=uid()+'f',now=Date.now();
+  await put('grp',a,{id:a,nombre:'Míos',tipo:'propio',color:COLORS[0],modo:'porcentaje',porcentaje:100,miembros:[],creado:now});
+  await put('grp',b,{id:b,nombre:'Familia',tipo:'familia',color:COLORS[1],modo:'porcentaje',porcentaje:25,miembros:[],creado:now+1});
+  if(cur){cur.jugadas.forEach(j=>{if(!j.grupo)j.grupo=a});drawJ()}
+  toast('Grupos creados. En Familia pon quiénes participan y tu parte.');
+}
+$('#bQuick').addEventListener('click',quickGroups);
+
+/* ---------- resumen ---------- */
+$('#bCopy').addEventListener('click',async()=>{
+  const L=['🎄 Lotería de Navidad 2026'],by={};
+  nums().forEach(n=>(n.jugadas||[]).forEach(j=>{const k=S.grp[j.grupo]?j.grupo:'';(by[k]??=[]).push([n,j])}));
+  Object.entries(by).forEach(([k,list])=>{const g=S.grp[k];L.push('',(g?g.nombre:'Sin grupo')+':');list.forEach(([n,j])=>{const c=calcJ(n.num,j);L.push('• '+n.num+' · '+units(j)+' · '+eur(c.J)+(c.sh<.999?' (mío '+eur(c.mineJ)+')':'')+(j.tiene?' · lo guarda '+j.tiene:'')+(hasRes()?' · '+(c.p.t?'PREMIO '+eur(c.gross):'sin premio'):''))})});
+  const txt=L.join('\n');
+  try{await navigator.clipboard.writeText(txt);toast('Resumen copiado')}catch(e){toast('No se pudo copiar; selecciónalo abajo');const ta=document.createElement('textarea');ta.value=txt;ta.readOnly=true;$('#chips').after(ta);ta.select()}
+});
+
+/* ---------- resultados ---------- */
+function fillRes(force){
+  if(resDirty&&!force)return;const R=S.res||{};
+  setV('r1',R.gordo);setV('r2',R.segundo);setV('r3',R.tercero);
+  [0,1].forEach(i=>setV('r4_'+i,(R.cuartos||[])[i]));[0,1,2,3,4,5,6,7].forEach(i=>setV('r5_'+i,(R.quintos||[])[i]));
+  setV('rPed',(R.pedrea||[]).join(' '));
+  $('#rInfo').textContent=hasRes()?'Corrige cualquier número y vuelve a guardar.':'Escribe los números según vayan saliendo; puedes guardar varias veces.';
+}
+$('#rForm').addEventListener('input',()=>{resDirty=true});
+function applyAI(v,fuente){
+  const p=x=>{const d=pad5(x);return d.length===5?d:''};
+  if(p(v.gordo))setV('r1',p(v.gordo));if(p(v.segundo))setV('r2',p(v.segundo));if(p(v.tercero))setV('r3',p(v.tercero));
+  (Array.isArray(v.cuartos)?v.cuartos:[]).slice(0,2).forEach((x,i)=>{if(p(x))setV('r4_'+i,p(x))});
+  (Array.isArray(v.quintos)?v.quintos:[]).slice(0,8).forEach((x,i)=>{if(p(x))setV('r5_'+i,p(x))});
+  resDirty=true;applyAI.src=fuente;$('#rDet').open=true;
+  $('#rInfo').textContent='Revisa los números colocados y pulsa «Guardar resultados».';
+  $('#rDet').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('#rForm').addEventListener('submit',async e=>{
+  e.preventDefault();if(!ready)return;
+  const g=x=>{const v=val(x);return /^\d{1,5}$/.test(v)?pad5(v):''};
+  const R={gordo:g('r1'),segundo:g('r2'),tercero:g('r3'),cuartos:[g('r4_0'),g('r4_1')].filter(Boolean),quintos:[0,1,2,3,4,5,6,7].map(i=>g('r5_'+i)).filter(Boolean)};
+  const main=new Set([R.gordo,R.segundo,R.tercero,...R.cuartos,...R.quintos].filter(Boolean));
+  R.pedrea=[...new Set($('#rPed').value.match(/\b\d{5}\b/g)||[])].filter(n=>!main.has(n));
+  R.fuente=applyAI.src||'introducidos a mano';R.act=Date.now();
+  resDirty=false;applyAI.src='';await put('res',null,R);fillRes(true);toast('Resultados guardados');scrollTo({top:0,behavior:'smooth'});
+});
+function parseText(t){
+  const s=t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const keys=[['gordo',/gordo|primer premio/g],['segundo',/segundo premio|2(º|o) premio/g],['tercero',/tercer premio|3(º|o|er) premio/g],['cuartos',/cuartos? premios?|4(º|o) premio/g],['quintos',/quintos? premios?|5(º|o) premio/g]];
+  const hits=[];keys.forEach(([k,re])=>{let m;re.lastIndex=0;while((m=re.exec(s)))hits.push({k,i:m.index,e:m.index+m[0].length})});
+  hits.sort((a,b)=>a.i-b.i);
+  const out={gordo:'',segundo:'',tercero:'',cuartos:[],quintos:[]};
+  hits.forEach((h,ix)=>{
+    const end=Math.min(h.e+(h.k==='quintos'||h.k==='cuartos'?260:90),hits[ix+1]?hits[ix+1].i:s.length);
+    const ns=(s.slice(h.e,end).match(/\b\d{5}\b|\b\d{2}\.\d{3}\b/g)||[]).map(x=>x.replace(/\D/g,''));
+    if(!ns.length)return;
+    if(h.k==='cuartos'||h.k==='quintos')ns.forEach(n=>{if(!out[h.k].includes(n))out[h.k].push(n)});
+    else if(!out[h.k])out[h.k]=ns[0];
+  });
+  out.cuartos=out.cuartos.slice(0,2);out.quintos=out.quintos.slice(0,8);
+  return out;
+}
+$('#rPaste').addEventListener('input',()=>{$('#bOrdenar').disabled=!$('#rPaste').value.trim()});
+$('#bOrdenar').addEventListener('click',()=>{
+  const v=parseText($('#rPaste').value);
+  if(!(v.gordo||v.segundo||v.tercero||v.cuartos.length||v.quintos.length)){toast('No he encontrado premios en el texto');return}
+  applyAI(v,'texto pegado');toast('Números colocados: revísalos y guarda');
+});
+
+/* ---------- resultados desde GitHub (resultados.json) ---------- */
+function repoInfo(){
+  const h=location.hostname;if(!h.endsWith('.github.io'))return null;
+  const owner=h.split('.')[0],seg=location.pathname.split('/').filter(Boolean)[0];
+  return{owner,repo:seg&&!seg.includes('.')?seg:h};
+}
+async function bajarRes(){
+  const ri=repoInfo();
+  if(ri){try{const r=await fetch(`https://api.github.com/repos/${ri.owner}/${ri.repo}/contents/resultados.json`,{headers:{Accept:'application/vnd.github.raw+json'},cache:'no-store'});if(r.ok)return await r.json()}catch(e){}}
+  const r=await fetch('resultados.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('http');return await r.json();
+}
+async function traer(auto){
+  const b=$('#bTraer');b.disabled=true;b.textContent='Trayendo…';
+  try{
+    const o=await bajarRes();
+    const c=cleanIncoming({v:1,t:'r',de:'',r:{...o,act:Date.parse(o.actualizado)||Date.now()}}).r;
+    const hora=o.actualizado?new Date(o.actualizado).toLocaleString('es-ES',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'';
+    if(!(c.gordo||c.segundo||c.tercero||c.cuartos.length||c.quintos.length||c.pedrea.length)){$('#traerInfo').textContent='Todavía no hay premios publicados. El día 22 se actualiza cada 5 minutos desde las 9:00.';if(!auto)toast('Todavía no hay premios publicados');return}
+    const old=S.res||{};if(!c.pedrea.length&&(old.pedrea||[]).length)c.pedrea=old.pedrea;
+    await put('res',null,{...c,fuente:'Loterías y Apuestas del Estado'+(o.estado==='completo'?'':' · sorteo en curso')});
+    resDirty=false;fillRes(true);
+    $('#traerInfo').textContent='Resultados '+(o.estado==='completo'?'completos':'hasta ahora')+(hora?' · actualizados el '+hora:'')+'.';
+    toast(o.estado==='completo'?'Resultados completos: tus números están comprobados':'Resultados hasta ahora: vuelve a traerlos en unos minutos');
+    scrollTo({top:0,behavior:'smooth'});
+  }catch(e){if(!auto)toast('No se han podido traer los resultados. ¿Hay conexión?')}
+  finally{b.disabled=false;b.textContent='Traer resultados de Loterías'}
+}
+$('#bTraer').addEventListener('click',()=>traer(false));
+
+/* ---------- compartir por enlace ---------- */
+async function pack(o){
+  let bytes=new TextEncoder().encode(JSON.stringify(o)),p='j';
+  if(window.CompressionStream){try{bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());p='z'}catch(e){bytes=new TextEncoder().encode(JSON.stringify(o));p='j'}}
+  let bin='';for(let i=0;i<bytes.length;i+=8192)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));
+  return p+btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+async function unpack(code){
+  const p=code[0];let b=code.slice(1).replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';
+  let bytes=Uint8Array.from(atob(b),c=>c.charCodeAt(0));
+  if(p==='z')bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+  else if(p!=='j')throw new Error('formato');
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+const base=()=>location.href.split('#')[0];
+async function sendLink(o,title,text){
+  const url=base()+'#s='+await pack(o);
+  if(navigator.share){try{await navigator.share({title,text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(text+'\n'+url);toast('Enlace copiado: pégalo en WhatsApp');return}catch(e){}
+  setV('outLink',text+'\n'+url);$('#outW').classList.remove('hide');location.hash='compartir';setTimeout(()=>{$('#outLink').select();$('#outW').scrollIntoView({block:'center'})},100);
+}
+async function shareGroup(id){
+  const g=S.grp[id];if(!g)return;
+  const n=nums().map(x=>[x.num,(x.jugadas||[]).filter(j=>j.grupo===id).map(j=>[j.id,j.formato==='papeleta'?1:0,+j.cant||1,+j.importe||0,j.tiene||''])]).filter(x=>x[1].length);
+  if(!n.length){toast('Este grupo aún no tiene números');return}
+  const de=S.yo||'';
+  await sendLink({t:'g',v:1,de,g:{id:g.id,nombre:g.nombre,tipo:g.tipo,color:g.color,modo:modo(g),porcentaje:pct(g),miembros:members(g)},n},'Lotería: '+g.nombre,(de?de+' te manda':'Te mando')+' los números del grupo «'+g.nombre+'» de la Lotería de Navidad 🎄');
+}
+$('#shareList').addEventListener('click',e=>{const b=e.target.closest('[data-gs]');if(b)shareGroup(b.dataset.gs)});
+$('#bShareR').addEventListener('click',async()=>{
+  if(!hasRes()){toast('Guarda primero los resultados');return}
+  const R=S.res,de=S.yo||'';
+  await sendLink({t:'r',v:1,de,r:{gordo:R.gordo,segundo:R.segundo,tercero:R.tercero,cuartos:R.cuartos||[],quintos:R.quintos||[],pedrea:R.pedrea||[],act:R.act}},'Resultados Lotería de Navidad',(de?de+' te manda':'Te mando')+' los resultados de la Lotería de Navidad 🎄 Ábrelo para comprobar tus décimos.');
+});
+const s30=v=>String(v??'').trim().slice(0,30);
+function cleanIncoming(o){
+  if(!o||o.v!==1)throw new Error('v');
+  const de=s30(o.de);
+  if(o.t==='r'){const R=o.r||{},p=x=>{const d=pad5(x);return d.length===5?d:''};
+    return{t:'r',de,r:{gordo:p(R.gordo),segundo:p(R.segundo),tercero:p(R.tercero),cuartos:(R.cuartos||[]).map(p).filter(Boolean).slice(0,2),quintos:(R.quintos||[]).map(p).filter(Boolean).slice(0,8),pedrea:[...new Set((R.pedrea||[]).map(p).filter(Boolean))].slice(0,3000),act:+R.act||Date.now()}}}
+  if(o.t==='g'){const G=o.g||{};const id=String(G.id||'').replace(/[^\w-]/g,'').slice(0,40);if(!id)throw new Error('g');
+    const g={id,nombre:s30(G.nombre)||'Grupo',tipo:TIPOS[G.tipo]?G.tipo:'familia',color:okColor(G.color),modo:G.modo==='decimo'?'decimo':'porcentaje',porcentaje:Math.min(100,Math.max(0,+G.porcentaje||0)),miembros:(Array.isArray(G.miembros)?G.miembros:[]).map(s30).filter(Boolean).slice(0,20)};
+    const n=(Array.isArray(o.n)?o.n:[]).slice(0,500).map(x=>[pad5(x[0]),(Array.isArray(x[1])?x[1]:[]).slice(0,50).map(j=>({id:String(j[0]||uid()).replace(/[^\w-]/g,'').slice(0,40)||uid(),formato:j[1]===1?'papeleta':'decimo',cant:Math.max(1,Math.min(999,Math.round(+j[2]||1))),importe:Math.max(0,Math.min(100000,+j[3]||0)),tiene:s30(j[4])}))]).filter(x=>x[0].length===5&&x[1].length);
+    return{t:'g',de,g,n}}
+  throw new Error('t');
+}
+async function receive(code){
+  try{incoming=cleanIncoming(await unpack(code))}catch(e){toast('Este enlace no es válido o está incompleto');return}
+  const b=$('#iBody'),I=incoming;
+  if(I.t==='r'){
+    $('#iT').textContent='Resultados recibidos';
+    b.innerHTML=`<p>${I.de?esc(I.de)+' te manda':'Te han mandado'} los resultados del sorteo.</p><div class="gordo" style="margin:0"><span class="ball" style="width:96px;height:96px;font-size:24px">${esc(I.r.gordo||'—')}</span><span><b>El Gordo</b><small class="note" style="display:block">${I.r.quintos.length} quintos · ${I.r.pedrea.length} números de pedrea</small></span></div>${hasRes()?'<p class="note">Sustituirán a los resultados que tienes guardados.</p>':''}`;
+    $('#iOk').textContent='Comprobar mis números';
+  }else{
+    const ex=S.grp[I.g.id],tot=I.n.reduce((a,[,js])=>a+js.reduce((s,j)=>s+j.cant*j.importe,0),0);
+    $('#iT').textContent='Grupo «'+I.g.nombre+'»';
+    b.innerHTML=`<p>${I.de?esc(I.de)+' te manda':'Te han mandado'} ${I.n.length} números del grupo <b>${esc(I.g.nombre)}</b> (${esc(eur(tot))} jugados).</p><div class="js" style="display:flex;flex-wrap:wrap;gap:6px">${I.n.map(([n])=>`<span class="jp"><b class="num" style="font-size:17px;color:var(--red)">${esc(n)}</b></span>`).join('')}</div>${ex?'<p class="note">Ya tienes este grupo: se actualizarán los números que te mandaron antes. Tus jugadas propias no se tocan.</p>':''}${I.g.modo==='porcentaje'?`<label>Tu parte de este grupo (%)<input id="iPct" type="number" inputmode="decimal" min="0" max="100" step="any" value="${esc(ex?pct(ex):I.g.porcentaje)}"></label>`:'<p class="note">El grupo se reparte por décimo: podrás poner tu parte en cada número.</p>'}`;
+    $('#iOk').textContent=ex?'Actualizar':'Añadir a mi app';
+  }
+  openOv('iOv');
+}
+$('#iOk').addEventListener('click',async()=>{
+  const I=incoming;if(!I)return;incoming=null;hideOv('iOv');
+  if(I.t==='r'){await put('res',null,{...I.r,fuente:'enviados'+(I.de?' por '+I.de:'')});resDirty=false;fillRes(true);location.hash='resultados';toast('Resultados guardados');return}
+  const ex=S.grp[I.g.id],ip=$('#iPct');
+  const g={...I.g,de:I.de||ex?.de||'',creado:ex?.creado||Date.now(),color:ex?.color||I.g.color,porcentaje:ip?Math.min(100,Math.max(0,numf(ip.value)||0)):(ex?pct(ex):I.g.porcentaje)};
+  S.grp[g.id]=g;
+  const own=new Set();Object.values(S.num).forEach(n=>(n.jugadas||[]).forEach(j=>{if(j.imp!==g.id)own.add(j.id)}));
+  Object.values(S.num).forEach(n=>{n.jugadas=(n.jugadas||[]).filter(j=>j.imp!==g.id)});
+  I.n.forEach(([num,js])=>{
+    let n=Object.values(S.num).find(x=>x.num===num);
+    const add=js.filter(j=>!own.has(j.id)).map(j=>({...j,grupo:g.id,mia:null,imp:g.id}));
+    if(!add.length)return;
+    if(!n){n={id:uid(),num,serie:'',fraccion:'',admin:'',notas:'',fotos:[],jugadas:[],creado:Date.now()};S.num[n.id]=n}
+    n.jugadas.push(...add);
+  });
+  Object.values(S.num).forEach(n=>{if(!(n.jugadas||[]).length&&!(n.fotos||[]).length)delete S.num[n.id]});
+  saveLocal();render();filt=g.id;location.hash='numeros';render();toast(ex?'Grupo actualizado':'Grupo añadido');
+});
+function codeFrom(s){const m=String(s||'').match(/#s=([A-Za-z0-9_-]+)/);if(m)return m[1];const t=String(s||'').trim();return /^[jz][A-Za-z0-9_-]{8,}$/.test(t)?t:''}
+$('#bInLink').addEventListener('click',()=>{const c=codeFrom(val('inLink'));if(!c){toast('Pega el enlace completo que te mandaron');return}setV('inLink','');receive(c)});
+function checkHash(){const c=codeFrom(location.hash);if(!c)return false;history.replaceState(null,'',base()+'#numeros');route();receive(c);return true}
+addEventListener('hashchange',checkHash);
+$('#yo').addEventListener('input',e=>{S.yo=e.target.value.trim().slice(0,30);saveLocal()});
+
+/* ---------- copia de seguridad ---------- */
+const b2d=b=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>ok(null);r.readAsDataURL(b)});
+$('#bExp').addEventListener('click',async()=>{
+  const fotos={};for(const id of new Set(Object.values(S.num).flatMap(n=>n.fotos||[]))){try{const b=await fotoGet(id);if(b)fotos[id]=await b2d(b)}catch(e){}}
+  const blob=new Blob([JSON.stringify({app:'loteria-navidad',v:3,fecha:new Date().toISOString(),yo:S.yo,num:S.num,grp:S.grp,res:S.res,fotos})],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);const d=new Date();a.download='loteria-navidad-copia-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.json';document.body.appendChild(a);a.click();a.remove();
+  toast('Copia descargada');
+});
+$('#fImp').addEventListener('change',async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{
+    const o=JSON.parse(await f.text());if(o.app!=='loteria-navidad'||typeof o.num!=='object')throw 0;
+    if(Object.keys(S.num).length&&!confirmRestore){confirmRestore=o;toast('Tu app ya tiene datos: vuelve a elegir el archivo para sustituirlos');return}
+    confirmRestore=null;
+    for(const [id,d] of Object.entries(o.fotos||{})){if(/^data:image\//.test(d)&&/^[\w-]+$/.test(id)){try{await fotoPut(id,await (await fetch(d)).blob())}catch(x){}}}
+    S.num=o.num||{};S.grp=o.grp||{};S.res=o.res||null;S.yo=s30(o.yo);setV('yo',S.yo);saveLocal();render();fillRes(true);toast('Copia restaurada');
+  }catch(x){toast('Ese archivo no es una copia de esta app')}
+});
+let confirmRestore=null;
+
+/* ---------- arranque ---------- */
+function init(){
+  loadLocal();setV('yo',S.yo);ready=true;
+  route();tick();setInterval(tick,30000);render();fillRes();
+  checkHash();
+  {const n=new Date();if(n.getMonth()===11&&n.getDate()>=22&&n.getDate()<=24&&n.getFullYear()===2026)traer(true)}
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+}
+init();
+}
+</script>
+</body>
+</html>
