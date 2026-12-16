@@ -8,12 +8,74 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
       - name: Explorar
-        run: node scripts/explorar.mjs
+        run: |
+          cat > explorar.mjs <<'JS'
+          // Diagnóstico: ¿puede GitHub entrar en la web de Loterías y qué direcciones de datos usa?
+          // Escribe un resumen en la página de la ejecución y guarda las respuestas en explorar/.
+          import { mkdir, writeFile, appendFile } from 'node:fs/promises';
+
+          const BASE = 'https://www.loteriasyapuestas.es';
+          const PAGINAS = ['/es', '/es/resultados/loteria-nacional', '/es/loteria-nacional', '/es/resultados'];
+          const H = {
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36',
+            'Accept': 'text/html,application/json;q=0.9,*/*;q=0.8',
+            'Accept-Language': 'es-ES,es;q=0.9'
+          };
+          const resumen = [];
+          const linea = s => { console.log(s); resumen.push(s); };
+          await mkdir('explorar', { recursive: true });
+
+          async function get(url) {
+            try {
+              const r = await fetch(url, { headers: H, redirect: 'follow', signal: AbortSignal.timeout(20000) });
+              const t = await r.text();
+              return { status: r.status, tipo: r.headers.get('content-type') || '', t };
+            } catch (e) { return { status: 0, tipo: '', t: '', error: e.message }; }
+          }
+          const corto = s => s.replace(/\s+/g, ' ').slice(0, 300);
+          let n = 0;
+          const guardar = async (nombre, t) => writeFile(`explorar/${String(++n).padStart(2, '0')}-${nombre.replace(/[^\w.-]+/g, '_').slice(0, 80)}.txt`, t);
+
+          linea('## Páginas');
+          const scripts = new Set(), servicios = new Set();
+          const buscarServicios = t => { for (const m of t.matchAll(/["'`]((?:https?:\/\/[^"'`]*?)?\/servicios\/[A-Za-z0-9_\-/]+)(\?[^"'`]*)?["'`]/g)) servicios.add(m[1].replace(/^https?:\/\/[^/]+/, '')); };
+          for (const p of PAGINAS) {
+            const r = await get(BASE + p);
+            linea(`- \`${p}\` → ${r.status || 'error ' + r.error} ${r.tipo.split(';')[0]} (${r.t.length} bytes)`);
+            if (!r.t) continue;
+            await guardar('pagina' + p, r.t);
+            buscarServicios(r.t);
+            for (const m of r.t.matchAll(/<script[^>]+src=["']([^"']+)["']/g)) {
+              try { const u = new URL(m[1], BASE); if (u.hostname.endsWith('loteriasyapuestas.es')) scripts.add(u.href); } catch {}
+            }
+          }
+          linea(`\n## Scripts de la web: ${scripts.size}`);
+          for (const s of [...scripts].slice(0, 40)) {
+            const r = await get(s);
+            if (r.t) buscarServicios(r.t);
+          }
+          linea(`\n## Direcciones /servicios/ encontradas: ${servicios.size}`);
+          [...servicios].sort().forEach(s => linea('- `' + s + '`'));
+
+          linea('\n## Pruebas');
+          const interesantes = [...servicios].filter(s => /sorteo|premio|resultad|decimo|buscador|celebrad|loteria|lnac|navidad/i.test(s)).slice(0, 25);
+          const pruebas = [];
+          for (const s of interesantes) {
+            pruebas.push(s);
+            if (/buscador/i.test(s)) pruebas.push(`${s}?game_id=LNAC&celebrados=true&fechaInicioInclusiva=20251222&fechaFinInclusiva=20251222`);
+          }
+          for (const s of pruebas) {
+            const r = await get(BASE + s);
+            linea(`- \`${s}\` → ${r.status || 'error'} ${r.tipo.split(';')[0]}: ${corto(r.t) || r.error || ''}`.slice(0, 600));
+            if (r.t) await guardar('servicio' + s, r.t);
+          }
+          if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, '# Explorar web de Loterías\n\n' + resumen.join('\n') + '\n');
+          JS
+          node explorar.mjs
       - name: Guardar respuestas
         if: always()
         uses: actions/upload-artifact@v4
