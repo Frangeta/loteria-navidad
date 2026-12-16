@@ -1,0 +1,23 @@
+name: Explorar web de Loterías (diagnóstico)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  explorar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Explorar
+        run: node scripts/explorar.mjs
+      - name: Guardar respuestas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: explorar-loterias
+          path: explorar/
+          if-no-files-found: ignore
